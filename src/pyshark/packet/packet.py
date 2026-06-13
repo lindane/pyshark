@@ -136,6 +136,10 @@ class Packet(Pickleable):
             if layer in self:
                 return layer
 
+    def layer_names(self) -> typing.List[str]:
+        """Returns a list of the names of all layers in the packet, in order."""
+        return [layer.layer_name for layer in self.layers]
+
     def get_multiple_layers(self, layer_name) -> typing.List[BaseLayer]:
         """Returns a list of all the layers in the packet that are of the layer type (an incase-sensitive string).
 
