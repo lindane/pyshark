@@ -20,3 +20,10 @@ def get_config():
     config = ConfigParser()
     config.read(config_path)
     return config
+
+
+def read_tshark_path():
+    config = get_config()
+    if config is None or not config.has_option("tshark", "tshark_path"):
+        return None
+    return config.get("tshark", "tshark_path")
