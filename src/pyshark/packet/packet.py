@@ -143,3 +143,7 @@ class Packet(Pickleable):
         which cannot be retrieved by easier means.
         """
         return [layer for layer in self.layers if layer.layer_name.lower() == layer_name.lower()]
+
+    def layer_names(self) -> typing.List[str]:
+        """Returns a list of layer names in the packet, preserving the original order."""
+        return [layer.layer_name for layer in self.layers]
