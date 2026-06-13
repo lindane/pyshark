@@ -22,6 +22,17 @@ class PacketSummary(object):
     def __str__(self):
         return self.summary_line
 
+    def get_field(self, name, default=None):
+        """Look up a PSML field by column name (case-insensitive).
+
+        Returns the field value if found, otherwise *default*.
+        """
+        name_lower = name.lower()
+        for key, value in self._fields.items():
+            if key.lower() == name_lower:
+                return value
+        return default
+
     @property
     def summary_line(self) -> str:
         return ' '.join([self._fields[key] for key in self._field_order])
