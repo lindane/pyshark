@@ -105,6 +105,11 @@ class Capture:
     def __len__(self):
         return len(self._packets)
 
+    @property
+    def remaining_packets(self):
+        """Returns the number of packets not yet read via next/next_packet."""
+        return max(0, len(self._packets) - self._current_packet)
+
     def next(self) -> Packet:
         return self.next_packet()
 
