@@ -126,6 +126,16 @@ class Capture:
         """Starts iterating packets from the first one."""
         self._current_packet = 0
 
+    @property
+    def remaining_packets(self):
+        """Return the number of packets not yet read in the current iteration.
+
+        Useful during a `keep_packets` session to know how many packets are
+        still waiting to be consumed without having to track the cursor
+        externally.
+        """
+        return max(0, len(self._packets) - self._current_packet)
+
     def load_packets(self, packet_count=0, timeout=None):
         """Reads the packets from the source (cap, interface, etc.) and adds it to the internal list.
 
